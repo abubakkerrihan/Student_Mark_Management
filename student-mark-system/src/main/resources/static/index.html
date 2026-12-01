@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarkFlow | Student Management</title>
+
+    <link rel="stylesheet" href="vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">M</div>
+            <div>
+                <h5>MarkFlow</h5>
+                <small>Management System</small>
+            </div>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-link active" id="dashboardNav">
+                <span>▦</span> Dashboard
+            </a>
+            <a href="#records" class="nav-link" id="recordsNav">
+                <span>▤</span> Student Records
+            </a>
+            <a href="#reports" class="nav-link">
+                <span>▥</span> Reports & Analytics
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-profile">
+                <div class="avatar">AD</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>System Manager</small>
+                </div>
+            </div>
+            <div class="sidebar-footer">
+                Student Mark Management<br>
+                <span>Version 1.0.0</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb-text">Workspace / Dashboard</div>
+                <h4>Student Management</h4>
+            </div>
+
+            <div class="topbar-actions">
+                <span class="system-status">
+                    <span class="status-dot"></span> System Online
+                </span>
+                <div class="top-avatar">AD</div>
+            </div>
+        </header>
+
+        <div class="page-content">
+
+            <div id="alertBox" class="alert d-none" role="alert"></div>
+
+            <!-- WELCOME -->
+            <section class="welcome-section">
+                <div>
+                    <span class="eyebrow">OVERVIEW</span>
+                    <h1>Good day, Administrator <span>✦</span></h1>
+                    <p>Manage student marks and track academic performance.</p>
+                </div>
+
+                <button class="primary-btn" id="addBtn">
+                    <span>＋</span> Add New Record
+                </button>
+            </section>
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon blue">▤</div>
+                        <span class="stat-label">ALL RECORDS</span>
+                    </div>
+                    <h2 id="totalRecords">0</h2>
+                    <p>Total student entries</p>
+                    <div class="stat-bottom blue-line"></div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon green">✓</div>
+                        <span class="stat-label">PASSED</span>
+                    </div>
+                    <h2 id="passedRecords">0</h2>
+                    <p>Marks 40 and above</p>
+                    <div class="stat-bottom green-line"></div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon red">!</div>
+                        <span class="stat-label">FAILED</span>
+                    </div>
+                    <h2 id="failedRecords">0</h2>
+                    <p>Marks below 40</p>
+                    <div class="stat-bottom red-line"></div>
+                </div>
+
+            </section>
+
+            <!-- REPORTS -->
+            <section class="section-card" id="reports">
+
+                <div class="section-heading">
+                    <div>
+                        <h5>Reports & Filters</h5>
+                        <p>Find student performance quickly.</p>
+                    </div>
+                    <span class="section-icon">⌘</span>
+                </div>
+
+                <div class="report-grid">
+
+                    <form id="thresholdForm" class="report-box">
+                        <label for="minMarks">Minimum Marks</label>
+                        <div class="report-input">
+                            <input type="number" id="minMarks"
+                                   min="0" max="100"
+                                   placeholder="e.g. 60" required>
+                            <button type="submit">Filter →</button>
+                        </div>
+                    </form>
+
+                    <form id="subjectForm" class="report-box">
+                        <label for="reportSubject">Search Subject</label>
+                        <div class="report-input">
+                            <input type="text" id="reportSubject"
+                                   maxlength="50"
+                                   placeholder="e.g. Science" required>
+                            <button type="submit">Search →</button>
+                        </div>
+                    </form>
+
+                    <form id="topForm" class="report-box">
+                        <label for="limit">Top Scorers Limit</label>
+                        <div class="report-input">
+                            <input type="number" id="limit"
+                                   min="1"
+                                   placeholder="e.g. 3" required>
+                            <button type="submit">Show →</button>
+                        </div>
+                    </form>
+
+                </div>
+            </section>
+
+            <!-- TABLE -->
+            <section class="section-card records-card" id="records">
+
+                <div class="section-heading records-heading">
+                    <div>
+                        <h5 id="tableTitle">All Student Records</h5>
+                        <p>View and manage examination details.</p>
+                    </div>
+
+                    <button class="secondary-btn" id="showAllBtn">
+                        ↻ Reset Filters
+                    </button>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>STUDENT</th>
+                                <th>SUBJECT</th>
+                                <th>MARKS</th>
+                                <th>RESULT</th>
+                                <th>EXAM DATE</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="marksBody">
+                            <tr>
+                                <td colspan="7" class="empty-state">
+                                    Loading student records...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <div class="table-footer">
+                    <span>Academic result criteria</span>
+                    <div>
+                        <span class="legend green-bg">75+ Distinction</span>
+                        <span class="legend blue-bg">40–74 Pass</span>
+                        <span class="legend red-bg">Below 40 Fail</span>
+                    </div>
+                </div>
+
+            </section>
+
+            <footer class="page-footer">
+                © 2026 MarkFlow Student Management System.
+                All rights reserved.
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+<!-- ADD / EDIT MODAL -->
+<div class="modal fade" id="markModal" tabindex="-1"
+     aria-labelledby="modalTitle" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <form id="markForm" class="modal-content custom-modal">
+
+            <div class="modal-header">
+                <div>
+                    <span class="eyebrow">STUDENT DETAILS</span>
+                    <h5 id="modalTitle">Add New Record</h5>
+                </div>
+
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <div id="formError" class="alert alert-danger d-none"></div>
+
+                <input type="hidden" id="studentId">
+
+                <div class="form-group-custom">
+                    <label for="studentName">Student Name</label>
+                    <input type="text" id="studentName"
+                           placeholder="Enter full name"
+                           maxlength="100" required>
+                </div>
+
+                <div class="form-group-custom">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject"
+                           placeholder="Enter subject name"
+                           maxlength="50" required>
+                </div>
+
+                <div class="form-group-custom">
+                    <label for="marks">Marks (0–100)</label>
+                    <input type="number" id="marks"
+                           min="0" max="100" step="1"
+                           placeholder="Enter marks" required>
+                </div>
+
+                <div class="form-group-custom">
+                    <label for="examDate">Examination Date</label>
+                    <input type="date" id="examDate" required>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="secondary-btn"
+                        data-bs-dismiss="modal">Cancel</button>
+
+                <button type="submit" id="saveBtn" class="primary-btn">
+                    Save Record
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script src="vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
