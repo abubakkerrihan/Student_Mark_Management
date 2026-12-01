@@ -9,3 +9,13 @@ existing student record
 
 deleting student record
 <img width="1920" height="1080" alt="Screenshot (5)" src="https://github.com/user-attachments/assets/33a20a5e-3b1f-47a4-a983-c4ae4ac5865f" />
+
+searching by min marks
+<img width="1920" height="1080" alt="Screenshot (6)" src="https://github.com/user-attachments/assets/77d91458-439d-4a6e-b535-465c00132ff5" />
+
+searching by subject name
+<img width="1920" height="1080" alt="Screenshot (7)" src="https://github.com/user-attachments/assets/173e3e10-9ca3-4f49-a2cb-4a9675801321" />
+
+searching by top scorer
+<img width="1920" height="1080" alt="Screenshot (8)" src="https://github.com/user-attachments/assets/aad5a81b-bde9-4249-9bae-e5ba3fbd88c3" />
+
