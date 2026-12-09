@@ -10,10 +10,12 @@ public class StudentMarkDTO {
 
     @NotBlank(message = "Student name is required")
     @Size(max = 100, message = "Student name can have at most 100 characters")
+    @Pattern(regexp = "^[\\p{L}][\\p{L}\\p{M} .'-]*$", message = "Student name may contain letters, spaces, apostrophes, periods and hyphens only")
     private String studentName;
 
     @NotBlank(message = "Subject is required")
     @Size(max = 50, message = "Subject can have at most 50 characters")
+    @Pattern(regexp = "^[\\p{L}\\p{N}][\\p{L}\\p{M}\\p{N} &().,'/\\-]*$", message = "Subject contains invalid characters")
     private String subject;
 
     @NotNull(message = "Marks are required")
@@ -22,6 +24,7 @@ public class StudentMarkDTO {
     private Integer marks;
 
     @NotNull(message = "Exam date is required")
+    @PastOrPresent(message = "Exam date cannot be in the future")
     private LocalDate examDate;
 
     public StudentMarkDTO() {
