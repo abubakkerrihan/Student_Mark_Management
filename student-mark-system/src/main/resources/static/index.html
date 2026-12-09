@@ -9,12 +9,10 @@
     <link rel="stylesheet" href="vendor/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
 <div class="app-layout">
 
-    <!-- SIDEBAR -->
     <aside class="sidebar">
         <div class="brand">
             <div class="brand-icon">M</div>
@@ -53,10 +51,8 @@
         </div>
     </aside>
 
-    <!-- MAIN -->
     <main class="main-content">
 
-        <!-- TOPBAR -->
         <header class="topbar">
             <div>
                 <div class="breadcrumb-text">Workspace / Dashboard</div>
@@ -75,7 +71,6 @@
 
             <div id="alertBox" class="alert d-none" role="alert"></div>
 
-            <!-- WELCOME -->
             <section class="welcome-section">
                 <div>
                     <span class="eyebrow">OVERVIEW</span>
@@ -88,7 +83,6 @@
                 </button>
             </section>
 
-            <!-- STATISTICS -->
             <section class="stats-grid">
 
                 <div class="stat-card">
@@ -123,7 +117,6 @@
 
             </section>
 
-            <!-- REPORTS -->
             <section class="section-card" id="reports">
 
                 <div class="section-heading">
@@ -140,7 +133,7 @@
                         <label for="minMarks">Minimum Marks</label>
                         <div class="report-input">
                             <input type="number" id="minMarks"
-                                   min="0" max="100"
+                                   min="0" max="100" step="1"
                                    placeholder="e.g. 60" required>
                             <button type="submit">Filter →</button>
                         </div>
@@ -149,9 +142,15 @@
                     <form id="subjectForm" class="report-box">
                         <label for="reportSubject">Search Subject</label>
                         <div class="report-input">
-                            <input type="text" id="reportSubject"
-                                   maxlength="50"
-                                   placeholder="e.g. Science" required>
+                            <select id="reportSubject" required>
+                                <option value="">Select Subject</option>
+                                <option value="Mathematics">Mathematics</option>
+                                <option value="Physics">Physics</option>
+                                <option value="Chemistry">Chemistry</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="English">English</option>
+                                <option value="Biology">Biology</option>
+                            </select>
                             <button type="submit">Search →</button>
                         </div>
                     </form>
@@ -160,7 +159,7 @@
                         <label for="limit">Top Scorers Limit</label>
                         <div class="report-input">
                             <input type="number" id="limit"
-                                   min="1"
+                                   min="1" max="100" step="1"
                                    placeholder="e.g. 3" required>
                             <button type="submit">Show →</button>
                         </div>
@@ -169,7 +168,6 @@
                 </div>
             </section>
 
-            <!-- TABLE -->
             <section class="section-card records-card" id="records">
 
                 <div class="section-heading records-heading">
@@ -184,7 +182,6 @@
                 </div>
 
                 <div class="table-responsive">
-
                     <table class="custom-table">
                         <thead>
                             <tr>
@@ -206,7 +203,6 @@
                             </tr>
                         </tbody>
                     </table>
-
                 </div>
 
                 <div class="table-footer">
@@ -229,7 +225,6 @@
     </main>
 </div>
 
-<!-- ADD / EDIT MODAL -->
 <div class="modal fade" id="markModal" tabindex="-1"
      aria-labelledby="modalTitle" aria-hidden="true">
 
@@ -249,7 +244,8 @@
 
             <div class="modal-body">
 
-                <div id="formError" class="alert alert-danger d-none"></div>
+                <div id="formError" class="alert alert-danger d-none"
+                     role="alert"></div>
 
                 <input type="hidden" id="studentId">
 
@@ -262,9 +258,15 @@
 
                 <div class="form-group-custom">
                     <label for="subject">Subject</label>
-                    <input type="text" id="subject"
-                           placeholder="Enter subject name"
-                           maxlength="50" required>
+                    <select id="subject" required>
+                        <option value="">Select Subject</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Physics">Physics</option>
+                        <option value="Chemistry">Chemistry</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="English">English</option>
+                        <option value="Biology">Biology</option>
+                    </select>
                 </div>
 
                 <div class="form-group-custom">
