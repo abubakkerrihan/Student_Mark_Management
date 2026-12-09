@@ -5,6 +5,22 @@ const $ = id => document.getElementById(id);
 
 const modal = new bootstrap.Modal($('markModal'));
 
+const ALLOWED_SUBJECTS = [
+    'Mathematics',
+    'Physics',
+    'Chemistry',
+    'Computer Science',
+    'English',
+    'Biology'
+];
+
+const NAME_REGEX =
+    /^[\p{L}\p{M}]+(?:[ .'-][\p{L}\p{M}]+)*$/u;
+
+const today = new Date().toLocaleDateString('en-CA');
+
+$('examDate').max = today;
+
 let currentView = {
     url: API,
     title: 'All Student Records'
@@ -111,17 +127,11 @@ function renderTable(records) {
     $('marksBody').innerHTML = records.map(r => `
 
         <tr>
-
             <td>#${escapeHtml(r.studentId)}</td>
-
             <td>${escapeHtml(r.studentName)}</td>
-
             <td>${escapeHtml(r.subject)}</td>
-
             <td><strong>${escapeHtml(r.marks)}</strong> / 100</td>
-
             <td>${resultBadge(Number(r.marks))}</td>
-
             <td>${escapeHtml(r.examDate)}</td>
 
             <td>
@@ -137,7 +147,6 @@ function renderTable(records) {
                     Delete
                 </button>
             </td>
-
         </tr>
 
     `).join('');
@@ -179,6 +188,13 @@ async function loadView(view) {
     }
 }
 
+// DISPLAY FORM ERROR
+function showFormError(message) {
+
+    $('formError').textContent = message;
+    $('formError').classList.remove('d-none');
+}
+
 // OPEN ADD / EDIT MODAL
 function openModal(record = null) {
 
@@ -208,39 +224,76 @@ $('markForm').addEventListener('submit', async event => {
 
     event.preventDefault();
 
+    $('formError').classList.add('d-none');
+
     const id = $('studentId').value;
 
-    const body = {
-        studentName: $('studentName').value.trim(),
-        subject: $('subject').value.trim(),
-        marks: Number($('marks').value),
-        examDate: $('examDate').value
-    };
+    const name = $('studentName').value
+        .trim()
+        .replace(/\s+/g, ' ');
 
-    // VALIDATION
-    if (!body.studentName || !body.subject || !body.examDate) {
+    const subject = $('subject').value;
+    const marksInput = $('marks').value;
+    const date = $('examDate').value;
 
-        $('formError').textContent =
-            'Please fill in all the fields.';
+    const marks = Number(marksInput);
 
-        $('formError').classList.remove('d-none');
-
+    // NAME VALIDATION
+    if (!name) {
+        showFormError('Student name is required.');
         return;
     }
 
+    if (name.length > 100) {
+        showFormError('Student name cannot exceed 100 characters.');
+        return;
+    }
+
+    if (!NAME_REGEX.test(name)) {
+        showFormError(
+            'Enter a valid name without numbers or special symbols.'
+        );
+        return;
+    }
+
+    // SUBJECT VALIDATION
+    if (!ALLOWED_SUBJECTS.includes(subject)) {
+        showFormError('Please select a valid subject.');
+        return;
+    }
+
+    // MARKS VALIDATION
     if (
-        !Number.isInteger(body.marks) ||
-        body.marks < 0 ||
-        body.marks > 100
+        marksInput === '' ||
+        !Number.isInteger(marks) ||
+        marks < 0 ||
+        marks > 100
     ) {
-
-        $('formError').textContent =
-            'Marks must be a whole number between 0 and 100.';
-
-        $('formError').classList.remove('d-none');
-
+        showFormError(
+            'Marks must be a whole number between 0 and 100.'
+        );
         return;
     }
+
+    // DATE VALIDATION
+    if (!date) {
+        showFormError('Examination date is required.');
+        return;
+    }
+
+    if (date > today) {
+        showFormError(
+            'Future examination dates are not allowed.'
+        );
+        return;
+    }
+
+    const body = {
+        studentName: name,
+        subject: subject,
+        marks: marks,
+        examDate: date
+    };
 
     const saveBtn = $('saveBtn');
 
@@ -269,9 +322,7 @@ $('markForm').addEventListener('submit', async event => {
 
     } catch (error) {
 
-        $('formError').textContent = error.message;
-
-        $('formError').classList.remove('d-none');
+        showFormError(error.message);
 
     } finally {
 
@@ -294,9 +345,7 @@ $('marksBody').addEventListener('click', async event => {
 
         if (action === 'edit') {
 
-            const record = await request(
-                `${API}/${id}`
-            );
+            const record = await request(`${API}/${id}`);
 
             openModal(record);
 
@@ -326,16 +375,24 @@ $('thresholdForm').addEventListener('submit', event => {
 
     event.preventDefault();
 
-    const min = $('minMarks').value;
+    const value = $('minMarks').value;
+    const min = Number(value);
 
-    if (min === '' || Number(min) < 0 || Number(min) > 100) {
-
-        showAlert('Enter marks between 0 and 100.', 'danger');
+    if (
+        value === '' ||
+        !Number.isInteger(min) ||
+        min < 0 ||
+        min > 100
+    ) {
+        showAlert(
+            'Enter a whole number between 0 and 100.',
+            'danger'
+        );
         return;
     }
 
     loadView({
-        url: `${API}/reports/threshold?minMarks=${encodeURIComponent(min)}`,
+        url: `${API}/reports/threshold?minMarks=${min}`,
         title: `Marks ${min} and Above`
     });
 });
@@ -345,9 +402,12 @@ $('subjectForm').addEventListener('submit', event => {
 
     event.preventDefault();
 
-    const subject = $('reportSubject').value.trim();
+    const subject = $('reportSubject').value;
 
-    if (!subject) return;
+    if (!ALLOWED_SUBJECTS.includes(subject)) {
+        showAlert('Please select a valid subject.', 'danger');
+        return;
+    }
 
     loadView({
         url: `${API}/reports/subject?subject=${encodeURIComponent(subject)}`,
@@ -360,16 +420,24 @@ $('topForm').addEventListener('submit', event => {
 
     event.preventDefault();
 
-    const limit = Number($('limit').value);
+    const value = $('limit').value;
+    const limit = Number(value);
 
-    if (!Number.isInteger(limit) || limit < 1) {
-
-        showAlert('Enter a valid top scorers limit.', 'danger');
+    if (
+        value === '' ||
+        !Number.isInteger(limit) ||
+        limit < 1 ||
+        limit > 100
+    ) {
+        showAlert(
+            'Enter a whole number between 1 and 100.',
+            'danger'
+        );
         return;
     }
 
     loadView({
-        url: `${API}/reports/top?limit=${encodeURIComponent(limit)}`,
+        url: `${API}/reports/top?limit=${limit}`,
         title: `Top ${limit} Scorers`
     });
 });
